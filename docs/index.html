@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Expense Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="py-4">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg px-0">
+        <a class="navbar-brand d-flex align-items-center fw-bold text-primary" href="index.html">
+          <i class="bi bi-wallet2 fs-3 text-info me-2"></i>
+          Smart Expense Tracker
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item"><a class="nav-link me-3 fw-medium" href="#features">Features</a></li>
+            <li class="nav-item"><a class="nav-link me-3 fw-medium" href="#testimonials">Testimonials</a></li>
+            <li class="nav-item"><a class="nav-link me-3 fw-semibold text-primary" href="login.html">Sign In</a></li>
+            <li class="nav-item"><a class="btn btn-primary-custom" href="register.html">Get Started</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center gx-5">
+          <div class="col-lg-6">
+            <span class="badge-pill mb-4">Bank-grade family finance security</span>
+            <h1 class="display-3 fw-bold">Save smarter, spend wiser, and grow together.</h1>
+            <p class="lead text-muted mt-4">A polished family finance experience that helps households track spending, set budgets, and reach shared savings goals.</p>
+            <div class="mt-5 d-flex flex-column flex-sm-row gap-3">
+              <a href="register.html" class="btn btn-primary-custom btn-lg">Start Free</a>
+              <a href="login.html" class="btn btn-outline-secondary btn-lg">Sign In</a>
+            </div>
+            <div class="mt-4 text-muted small d-flex flex-column flex-md-row gap-3">
+              <span><i class="bi bi-check-circle-fill text-success me-2"></i>No credit card required</span>
+              <span><i class="bi bi-check-circle-fill text-success me-2"></i>Quick launch in minutes</span>
+            </div>
+          </div>
+          <div class="col-lg-6 mt-5 mt-lg-0">
+            <div class="hero-graphic p-4">
+              <div class="hero-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div>
+                    <span class="text-muted small">Monthly savings</span>
+                    <h3 class="fw-bold mt-1">$2,750</h3>
+                  </div>
+                  <span class="badge-pill">+14.8%</span>
+                </div>
+                <div class="bg-light rounded-4 p-4">
+                  <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Food</span>
+                    <strong>$840</strong>
+                  </div>
+                  <div class="progress rounded-pill" style="height: 12px;">
+                    <div class="progress-bar bg-primary" style="width: 76%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="py-5">
+      <div class="container">
+        <div class="text-center section-title">
+          <h2 class="fw-bold">Built for modern families</h2>
+          <p class="text-muted">Everything you need to manage shared budgets, track categories, and save toward goals.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="icon mb-3 bg-primary text-white"><i class="bi bi-cash-stack"></i></div>
+              <h5 class="fw-bold">Track income & expenses</h5>
+              <p class="text-muted">Log every payment and see instantly where your money is going.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="icon mb-3 bg-success text-white"><i class="bi bi-pie-chart"></i></div>
+              <h5 class="fw-bold">Budget planning</h5>
+              <p class="text-muted">Create category budgets and stay on top of monthly spending.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="icon mb-3 bg-info text-white"><i class="bi bi-piggy-bank"></i></div>
+              <h5 class="fw-bold">Savings goals</h5>
+              <p class="text-muted">Set targets for holidays, emergencies, or family projects.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-light border-top border-bottom">
+      <div class="container">
+        <div class="row align-items-center gx-5">
+          <div class="col-lg-5">
+            <h3 class="fw-bold">Savings potential simulator</h3>
+            <p class="text-muted">Move the slider to see how small daily savings accumulate over time.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="card form-card">
+              <label class="form-label d-flex justify-content-between align-items-center mb-4">
+                <span>Daily savings</span>
+                <span class="fw-bold text-primary" id="sliderVal">$15</span>
+              </label>
+              <input type="range" class="form-range" min="5" max="100" step="5" value="15" id="savingSlider">
+              <div class="row text-center mt-4 g-3">
+                <div class="col-4">
+                  <div class="p-4 bg-white rounded-4 border">
+                    <p class="text-muted small mb-1">1 year</p>
+                    <h4 class="fw-bold text-success" id="save1Y">$5,475</h4>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-4 bg-white rounded-4 border">
+                    <p class="text-muted small mb-1">5 years</p>
+                    <h4 class="fw-bold text-success" id="save5Y">$27,375</h4>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-4 bg-white rounded-4 border">
+                    <p class="text-muted small mb-1">10 years</p>
+                    <h4 class="fw-bold text-success" id="save10Y">$54,750</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="row align-items-center gx-5">
+          <div class="col-lg-6 order-lg-2">
+            <div class="hero-graphic">
+              <svg viewBox="0 0 400 300" width="100%" height="auto" style="max-width: 380px; margin: 2rem auto 0; display: block;">
+                <ellipse cx="200" cy="160" rx="90" ry="70" fill="#0f83ff" opacity="0.12" />
+                <rect x="140" y="120" width="120" height="90" rx="30" fill="#0f83ff" opacity="0.12" />
+                <path d="M170 140 C 170 120, 210 120, 210 140 S 250 180, 210 220" fill="none" stroke="#0f83ff" stroke-width="12" stroke-linecap="round" opacity="0.4" />
+                <circle cx="200" cy="115" r="20" fill="#2ecc71" opacity="0.25" />
+                <path d="M190 110 L197 117 L212 100" fill="none" stroke="#2ecc71" stroke-width="4" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+          <div class="col-lg-6 order-lg-1">
+            <h3 class="fw-bold mb-4">Why families love it</h3>
+            <div class="mb-4">
+              <h5 class="fw-bold mb-2">Financial clarity</h5>
+              <p class="text-muted">Understand exactly where money goes and where savings can grow.</p>
+            </div>
+            <div class="mb-4">
+              <h5 class="fw-bold mb-2">Impulse control</h5>
+              <p class="text-muted">Your family sees budgets clearly, reducing overspend automatically.</p>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-2">Shared goals</h5>
+              <p class="text-muted">Build and track savings together with progress that motivates everyone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="py-5 bg-light border-top">
+      <div class="container">
+        <div class="text-center section-title">
+          <h2 class="fw-bold">Loved by families</h2>
+          <p class="text-muted">Real stories from households that took control over their budgets.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 bg-white h-100">
+              <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="text-muted">"Assigning expenses to each family member made our monthly spending easy to track."</p>
+              <div class="d-flex align-items-center mt-3">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">H</div>
+                <div>
+                  <h6 class="fw-bold mb-0">Helen Carter</h6>
+                  <span class="small text-muted">Mother of 2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 bg-white h-100">
+              <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="text-muted">"Budget alerts helped us stop overspending on food and entertainment."</p>
+              <div class="d-flex align-items-center mt-3">
+                <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">M</div>
+                <div>
+                  <h6 class="fw-bold mb-0">Mark Spencer</h6>
+                  <span class="small text-muted">Business Manager</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 bg-white h-100">
+              <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="text-muted">"The savings goal tracker made our vacation fund feel achievable."</p>
+              <div class="d-flex align-items-center mt-3">
+                <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">D</div>
+                <div>
+                  <h6 class="fw-bold mb-0">David Miller</h6>
+                  <span class="small text-muted">Software Engineer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <h5 class="text-white fw-bold mb-3">Smart Expense Tracker</h5>
+          <p>Empowering families to optimize spending, plan smart budgets, track goals, and build lasting financial freedom together.</p>
+        </div>
+        <div class="col-md-2">
+          <h6 class="text-white fw-semibold mb-3">Product</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-white fw-semibold mb-3">Support</h6>
+          <ul class="list-unstyled small">
+            <li><span><i class="bi bi-envelope me-2"></i>support@smartsaver.com</span></li>
+            <li><span><i class="bi bi-telephone me-2"></i>+1 (800) 555-SAVE</span></li>
+            <li><span><i class="bi bi-geo-alt me-2"></i>100 Fintech Way</span></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-white fw-semibold mb-3">Security</h6>
+          <p class="small">Your financial data is encrypted and saved securely. We never sell your personal details.</p>
+        </div>
+      </div>
+      <div class="pt-4 mt-4 border-top border-secondary d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted">
+        <span>© 2026 Smart Expense Tracker. All rights reserved.</span>
+        <div>
+          <a href="#" class="me-3">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
