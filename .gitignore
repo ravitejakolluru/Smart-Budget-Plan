@@ -1,0 +1,14 @@
+# IDE files
+.vscode/
+.idea/
+
+# System / OS files
+Thumbs.db
+.DS_Store
+
+# Local Backups
+SmartSaver_Backup_*.json
+
+# Session / Temp Files
+*.log
+tmp/

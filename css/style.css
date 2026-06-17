@@ -1,0 +1,352 @@
+/* Design System & Core Styles - Smart Expense Tracker */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Color Palette (Light Mode Default) */
+    --primary: #0f83ff;
+    --primary-hover: #006adc;
+    --primary-rgb: 15, 131, 255;
+    --success: #2ecc71;
+    --success-hover: #27ae60;
+    --success-rgb: 46, 204, 113;
+    --warning: #f1c40f;
+    --danger: #e74c3c;
+    --info: #00d28a;
+    
+    --bg-main: #f8fafc;
+    --bg-sidebar: #0f172a;
+    --bg-card: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.75);
+    
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --text-light: #f8fafc;
+    
+    --border-color: #e2e8f0;
+    --border-light: rgba(255, 255, 255, 0.3);
+    
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    
+    --transition-speed: 0.3s;
+}
+
+/* Dark Mode Variables Override */
+[data-theme="dark"] {
+    --bg-main: #0b0f19;
+    --bg-sidebar: #05070c;
+    --bg-card: #111827;
+    --bg-glass: rgba(17, 24, 39, 0.75);
+    
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    
+    --border-color: #1f2937;
+    
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* Base resets */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 10px;
+    opacity: 0.5;
+}
+
+/* Modern Card with Glassmorphic effects */
+.custom-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, background var(--transition-speed) ease, border var(--transition-speed) ease;
+}
+.custom-card:hover {
+    box-shadow: var(--shadow-md);
+}
+.card-hover-effect:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.glass-card {
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+}
+
+/* Sidebar Styling */
+.sidebar {
+    background-color: var(--bg-sidebar);
+    min-height: 100vh;
+    color: #94a3b8;
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-speed);
+}
+.sidebar .nav-link {
+    color: #94a3b8;
+    padding: 0.8rem 1.2rem;
+    border-radius: var(--radius-sm);
+    margin: 0.2rem 0;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+.sidebar .nav-link:hover {
+    color: var(--text-light);
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateX(4px);
+}
+.sidebar .nav-link.active {
+    background: linear-gradient(135deg, var(--primary) 0%, #00d28a 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.3);
+}
+.sidebar .sidebar-heading {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+    padding: 1.5rem 1.2rem 0.5rem;
+    color: #475569;
+}
+
+/* Modern buttons */
+.btn-primary-custom {
+    background: linear-gradient(135deg, var(--primary) 0%, #00c6ff 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1.5rem;
+    transition: all var(--transition-speed);
+    box-shadow: 0 4px 14px rgba(var(--primary-rgb), 0.25);
+}
+.btn-primary-custom:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.35);
+    color: white;
+}
+
+.btn-success-custom {
+    background: linear-gradient(135deg, var(--success) 0%, #00d28a 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1.5rem;
+    transition: all var(--transition-speed);
+    box-shadow: 0 4px 14px rgba(var(--success-rgb), 0.25);
+}
+.btn-success-custom:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(var(--success-rgb), 0.35);
+    color: white;
+}
+
+/* Header & Navbar styling */
+.main-navbar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+.theme-toggle-btn:hover {
+    color: var(--primary);
+    background-color: rgba(15, 131, 255, 0.08);
+}
+
+/* Custom Widgets */
+.metric-card {
+    overflow: hidden;
+    position: relative;
+}
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary);
+}
+.metric-card.income-metric::before {
+    background: var(--success);
+}
+.metric-card.expense-metric::before {
+    background: var(--danger);
+}
+.metric-card.savings-metric::before {
+    background: var(--info);
+}
+
+.metric-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+.metric-icon.blue-bg {
+    background-color: rgba(15, 131, 255, 0.1);
+    color: var(--primary);
+}
+.metric-icon.green-bg {
+    background-color: rgba(46, 204, 113, 0.1);
+    color: var(--success);
+}
+.metric-icon.red-bg {
+    background-color: rgba(231, 76, 60, 0.1);
+    color: var(--danger);
+}
+.metric-icon.teal-bg {
+    background-color: rgba(0, 210, 138, 0.1);
+    color: var(--info);
+}
+
+/* Quick Add Button Panel */
+.quick-add-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--success) 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.quick-add-btn:hover {
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* Hero Section Landing Page */
+.hero-section {
+    background: radial-gradient(circle at 10% 20%, rgba(15, 131, 255, 0.05) 0%, rgba(46, 204, 113, 0.05) 90.1%);
+    padding: 8rem 0 6rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Table Enhancements */
+.table-custom {
+    color: var(--text-main);
+    background-color: var(--bg-card);
+}
+.table-custom th {
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border-color);
+}
+.table-custom td {
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Budget Utilization Alert System */
+.budget-badge {
+    padding: 0.35em 0.65em;
+    font-size: 0.75em;
+    font-weight: 700;
+    border-radius: 50rem;
+}
+@keyframes pulseDanger {
+    0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(231, 76, 60, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+.budget-overspent {
+    animation: pulseDanger 1.5s infinite;
+    border: 1px solid var(--danger) !important;
+}
+
+/* Print Styling for reports */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    .sidebar, .main-navbar, .quick-add-btn, .theme-toggle-btn, .no-print {
+        display: none !important;
+    }
+    .main-content {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .custom-card {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+}
+
+/* Authentication Page Styles */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bg-main) 0%, rgba(15, 131, 255, 0.05) 100%);
+    padding: 2rem;
+}
+.auth-card {
+    max-width: 450px;
+    width: 100%;
+}
